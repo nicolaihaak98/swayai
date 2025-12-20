@@ -1,0 +1,204 @@
+{
+  "device": {
+    "name": "Generic Synth",
+    "manufacturer": "Generic",
+    "description": "Common MIDI CC mappings that work with most synthesizers",
+    "deviceType": "synth",
+    "tags": ["generic", "universal", "starter"]
+  },
+  "parameters": [
+    {
+      "name": "Modulation Wheel",
+      "type": "CC",
+      "number": 1,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Modulation",
+      "description": "Standard mod wheel control",
+      "recommended": true,
+      "recommendedOrder": 5
+    },
+    {
+      "name": "Breath Controller",
+      "type": "CC",
+      "number": 2,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Performance"
+    },
+    {
+      "name": "Volume",
+      "type": "CC",
+      "number": 7,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Amp",
+      "description": "Channel volume"
+    },
+    {
+      "name": "Pan",
+      "type": "CC",
+      "number": 10,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "defaultValue": 64,
+      "category": "Amp",
+      "description": "Stereo pan position"
+    },
+    {
+      "name": "Expression",
+      "type": "CC",
+      "number": 11,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Performance",
+      "description": "Expression pedal input"
+    },
+    {
+      "name": "Filter Resonance",
+      "type": "CC",
+      "number": 71,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Filter",
+      "description": "Filter resonance/Q",
+      "recommended": true,
+      "recommendedOrder": 2
+    },
+    {
+      "name": "Release Time",
+      "type": "CC",
+      "number": 72,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Envelope",
+      "description": "Amp envelope release",
+      "recommended": true,
+      "recommendedOrder": 8
+    },
+    {
+      "name": "Attack Time",
+      "type": "CC",
+      "number": 73,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Envelope",
+      "description": "Amp envelope attack",
+      "recommended": true,
+      "recommendedOrder": 6
+    },
+    {
+      "name": "Filter Cutoff",
+      "type": "CC",
+      "number": 74,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Filter",
+      "description": "Low-pass filter cutoff frequency",
+      "recommended": true,
+      "recommendedOrder": 1
+    },
+    {
+      "name": "Decay Time",
+      "type": "CC",
+      "number": 75,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Envelope",
+      "description": "Amp envelope decay",
+      "recommended": true,
+      "recommendedOrder": 7
+    },
+    {
+      "name": "Vibrato Rate",
+      "type": "CC",
+      "number": 76,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "LFO",
+      "description": "Vibrato/LFO rate"
+    },
+    {
+      "name": "Vibrato Depth",
+      "type": "CC",
+      "number": 77,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "LFO",
+      "description": "Vibrato/LFO depth"
+    },
+    {
+      "name": "Vibrato Delay",
+      "type": "CC",
+      "number": 78,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "LFO",
+      "description": "Vibrato/LFO delay"
+    },
+    {
+      "name": "Reverb Send",
+      "type": "CC",
+      "number": 91,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Effects",
+      "description": "Reverb effect send level",
+      "recommended": true,
+      "recommendedOrder": 3
+    },
+    {
+      "name": "Tremolo Depth",
+      "type": "CC",
+      "number": 92,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Effects"
+    },
+    {
+      "name": "Chorus Send",
+      "type": "CC",
+      "number": 93,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Effects",
+      "description": "Chorus effect send level",
+      "recommended": true,
+      "recommendedOrder": 4
+    },
+    {
+      "name": "Detune",
+      "type": "CC",
+      "number": 94,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Oscillator"
+    },
+    {
+      "name": "Phaser Depth",
+      "type": "CC",
+      "number": 95,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Effects"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+// SwayAI Database Schema
+// Using SQLite for development, but schema is DB-agnostic
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// Device Definition
+// ============================================================================
+
+model Device {
+  id           String   @id @default(cuid())
+  name         String
+  manufacturer String?
+  description  String?
+  deviceKind   String   @default("controller") // controller, synth, fx, drum_machine, sampler, other
+
+  // Device identification
+  usbVendorId       Int?
+  usbProductId      Int?
+  midiPortNamePattern String?
+
+  // Default MIDI settings
+  defaultMidiChannel Int? @default(1)
+
+  // Origin tracking
+  source String @default("manual") // manual, import_midiremote, import_ableton, ai_generated
+
+  // Metadata stored as JSON
+  metadata String? // JSON string for flexible metadata
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  controls           DeviceControl[]
+  sourceMappingConfigs MappingConfig[] @relation("SourceDevice")
+  targetMappingConfigs MappingConfigTarget[]
+  tags               DeviceTag[]
+
+  @@index([name])
+  @@index([manufacturer])
+  @@index([deviceKind])
+}
+
+model DeviceTag {
+  id       String @id @default(cuid())
+  deviceId String
+  tag      String
+
+  device Device @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  @@unique([deviceId, tag])
+  @@index([tag])
+}
+
+// ============================================================================
+// Device Control
+// ============================================================================
+
+model DeviceControl {
+  id       String @id @default(cuid())
+  deviceId String
+  name     String
+  role     String? // Semantic role like "filter_cutoff", "sway_tilt_x"
+  type     String  // pad, button, knob, fader, encoder, axis, trigger, led, display, other
+
+  // Layout for visual rendering (JSON)
+  layout String? // { x, y, width, height, group, rotation, shape }
+
+  // MIDI message specs (JSON arrays)
+  midiOutput String? // MidiMessageSpec[] - what this control sends
+  midiInput  String? // MidiMessageSpec[] - what this control receives
+
+  // Hardware metadata
+  label String?
+  color String?
+
+  // Control behavior
+  bipolar   Boolean @default(false)
+  momentary Boolean @default(false)
+
+  // Motion sensor config (Sway-specific, JSON)
+  motionConfig String?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  device          Device    @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  sourceMappings  Mapping[] @relation("SourceControl")
+  targetMappings  Mapping[] @relation("TargetControl")
+
+  @@index([deviceId])
+  @@index([name])
+  @@index([type])
+  @@index([role])
+}
+
+// ============================================================================
+// Mapping Configuration
+// ============================================================================
+
+model MappingConfig {
+  id          String  @id @default(cuid())
+  name        String
+  description String?
+
+  // Source controller device
+  sourceDeviceId String
+  sourceDevice   Device @relation("SourceDevice", fields: [sourceDeviceId], references: [id])
+
+  // Target devices (many-to-many)
+  targetDevices MappingConfigTarget[]
+
+  // Individual mappings
+  mappings Mapping[]
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([sourceDeviceId])
+  @@index([name])
+}
+
+model MappingConfigTarget {
+  id              String        @id @default(cuid())
+  mappingConfigId String
+  deviceId        String
+
+  mappingConfig MappingConfig @relation(fields: [mappingConfigId], references: [id], onDelete: Cascade)
+  device        Device        @relation(fields: [deviceId], references: [id])
+
+  @@unique([mappingConfigId, deviceId])
+}
+
+// ============================================================================
+// Individual Mapping
+// ============================================================================
+
+model Mapping {
+  id              String @id @default(cuid())
+  mappingConfigId String
+
+  // Source side
+  sourceDeviceId  String
+  sourceControlId String
+
+  // Target side (optional - can map to raw MIDI instead)
+  targetDeviceId  String?
+  targetControlId String?
+
+  // Direct MIDI override (JSON) - when not mapping to a known control
+  targetMidi String? // MidiMessageSpec JSON
+
+  // Value transformation (JSON)
+  transform String? // { scale, offset, invert, curve, inputMin, inputMax, outputMin, outputMax }
+
+  // Behavior
+  enabled       Boolean @default(true)
+  bidirectional Boolean @default(false)
+
+  // User notes
+  notes String?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  mappingConfig MappingConfig  @relation(fields: [mappingConfigId], references: [id], onDelete: Cascade)
+  sourceControl DeviceControl  @relation("SourceControl", fields: [sourceControlId], references: [id])
+  targetControl DeviceControl? @relation("TargetControl", fields: [targetControlId], references: [id])
+
+  @@index([mappingConfigId])
+  @@index([sourceControlId])
+  @@index([targetControlId])
+}
+
+// ============================================================================
+// Export Templates (for generating host-specific files)
+// ============================================================================
+
+model ExportTemplate {
+  id          String @id @default(cuid())
+  name        String // e.g., "Cubase MIDI Remote", "Ableton Remote Script"
+  format      String // midiremote, ableton_py, generic_json
+  description String?
+
+  // Template content (for code generation)
+  template String? // Template with placeholders
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([name])
+}

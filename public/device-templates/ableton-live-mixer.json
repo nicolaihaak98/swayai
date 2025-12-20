@@ -1,0 +1,209 @@
+{
+  "device": {
+    "name": "Live Mixer",
+    "manufacturer": "Ableton",
+    "model": "Live 11/12",
+    "description": "Ableton Live mixer and common DAW controls",
+    "deviceType": "daw",
+    "tags": ["daw", "ableton", "mixer", "transport"],
+    "websiteUrl": "https://www.ableton.com/live/"
+  },
+  "parameters": [
+    {
+      "name": "Track 1 Volume",
+      "type": "CC",
+      "number": 1,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Mixer",
+      "description": "Track 1 fader",
+      "recommended": true,
+      "recommendedOrder": 1,
+      "displayName": "TR1 VOL"
+    },
+    {
+      "name": "Track 1 Pan",
+      "type": "CC",
+      "number": 2,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "defaultValue": 64,
+      "category": "Mixer",
+      "description": "Track 1 pan"
+    },
+    {
+      "name": "Track 1 Send A",
+      "type": "CC",
+      "number": 3,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Mixer",
+      "description": "Track 1 send A level"
+    },
+    {
+      "name": "Track 1 Send B",
+      "type": "CC",
+      "number": 4,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Mixer",
+      "description": "Track 1 send B level"
+    },
+    {
+      "name": "Track 2 Volume",
+      "type": "CC",
+      "number": 5,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Mixer",
+      "description": "Track 2 fader",
+      "recommended": true,
+      "recommendedOrder": 2,
+      "displayName": "TR2 VOL"
+    },
+    {
+      "name": "Track 2 Pan",
+      "type": "CC",
+      "number": 6,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "defaultValue": 64,
+      "category": "Mixer"
+    },
+    {
+      "name": "Track 3 Volume",
+      "type": "CC",
+      "number": 9,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Mixer",
+      "description": "Track 3 fader",
+      "recommended": true,
+      "recommendedOrder": 3,
+      "displayName": "TR3 VOL"
+    },
+    {
+      "name": "Track 4 Volume",
+      "type": "CC",
+      "number": 13,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Mixer",
+      "description": "Track 4 fader",
+      "recommended": true,
+      "recommendedOrder": 4,
+      "displayName": "TR4 VOL"
+    },
+    {
+      "name": "Master Volume",
+      "type": "CC",
+      "number": 7,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Mixer",
+      "description": "Master fader",
+      "recommended": true,
+      "recommendedOrder": 5,
+      "displayName": "MASTER"
+    },
+    {
+      "name": "Crossfader",
+      "type": "CC",
+      "number": 8,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "defaultValue": 64,
+      "category": "Mixer",
+      "description": "DJ crossfader"
+    },
+    {
+      "name": "Device Param 1",
+      "type": "CC",
+      "number": 20,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Performance",
+      "description": "Selected device parameter 1",
+      "recommended": true,
+      "recommendedOrder": 6,
+      "displayName": "DEV 1"
+    },
+    {
+      "name": "Device Param 2",
+      "type": "CC",
+      "number": 21,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Performance",
+      "description": "Selected device parameter 2",
+      "recommended": true,
+      "recommendedOrder": 7,
+      "displayName": "DEV 2"
+    },
+    {
+      "name": "Device Param 3",
+      "type": "CC",
+      "number": 22,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Performance",
+      "description": "Selected device parameter 3",
+      "recommended": true,
+      "recommendedOrder": 8,
+      "displayName": "DEV 3"
+    },
+    {
+      "name": "Device Param 4",
+      "type": "CC",
+      "number": 23,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Performance",
+      "description": "Selected device parameter 4"
+    },
+    {
+      "name": "Tempo Coarse",
+      "type": "CC",
+      "number": 14,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Global",
+      "description": "BPM coarse adjustment"
+    },
+    {
+      "name": "Tempo Fine",
+      "type": "CC",
+      "number": 15,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Global",
+      "description": "BPM fine adjustment"
+    },
+    {
+      "name": "Cue Volume",
+      "type": "CC",
+      "number": 47,
+      "channel": 1,
+      "min": 0,
+      "max": 127,
+      "category": "Mixer",
+      "description": "Headphone cue volume"
+    }
+  ]
+}

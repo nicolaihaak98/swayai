@@ -1,0 +1,69 @@
+{
+  "version": "1.0.0",
+  "templates": [
+    {
+      "id": "generic-synth",
+      "name": "Generic Synth",
+      "manufacturer": "Generic",
+      "description": "Common MIDI CC mappings for most synthesizers",
+      "file": "generic-synth.json",
+      "category": "synth",
+      "featured": true
+    },
+    {
+      "id": "moog-subsequent-37",
+      "name": "Subsequent 37",
+      "manufacturer": "Moog",
+      "description": "Paraphonic analog synthesizer",
+      "file": "moog-subsequent-37.json",
+      "category": "synth",
+      "featured": true
+    },
+    {
+      "id": "ableton-live-mixer",
+      "name": "Live Mixer",
+      "manufacturer": "Ableton",
+      "description": "Ableton Live mixer and transport controls",
+      "file": "ableton-live-mixer.json",
+      "category": "daw",
+      "featured": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "synth",
+      "name": "Synthesizers",
+      "description": "Hardware and virtual synthesizers"
+    },
+    {
+      "id": "plugin",
+      "name": "Plugins",
+      "description": "VST/AU software instruments"
+    },
+    {
+      "id": "daw",
+      "name": "DAW Controls",
+      "description": "Digital Audio Workstation parameters"
+    },
+    {
+      "id": "fx",
+      "name": "Effects",
+      "description": "Hardware and software effects"
+    },
+    {
+      "id": "drum_machine",
+      "name": "Drum Machines",
+      "description": "Drum machines and grooveboxes"
+    },
+    {
+      "id": "sampler",
+      "name": "Samplers",
+      "description": "Hardware and software samplers"
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "description": "Other MIDI devices"
+    }
+  ]
+}
