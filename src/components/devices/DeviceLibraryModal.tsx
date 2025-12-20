@@ -16,6 +16,8 @@ import {
   ChevronRight,
   Sparkles,
   FolderOpen,
+  Wand2,
+  Loader2,
 } from 'lucide-react';
 import clsx from 'clsx';
 import { useDeviceLibrary, useDeviceParameters } from '../../hooks/useDeviceLibrary';
@@ -25,6 +27,7 @@ import {
   parseExtractedJson,
   copyPromptToClipboard,
 } from '../../services/deviceExtraction';
+import { isAIAvailable } from '../../services/geminiService';
 
 // ============================================================================
 // Modal Props
@@ -188,6 +191,7 @@ export function DeviceLibraryModal({
               onDelete={handleDeleteDevice}
               onExport={handleExportDevice}
               onParameterClick={handleParameterClick}
+              onGenerateOverview={() => library.generateOverviewForDevice(selectedDevice.id!)}
               canSelect={!!onSelectParameter}
             />
           )}
@@ -209,8 +213,9 @@ export function DeviceLibraryModal({
             <AIExtractView
               onBack={() => setViewMode('browse')}
               onImport={async (template) => {
-                await library.importDeviceTemplate(template);
+                const result = await library.importDeviceWithAI(template);
                 setViewMode('browse');
+                return result;
               }}
             />
           )}
@@ -330,6 +335,7 @@ interface DeviceViewProps {
   onDelete: () => void;
   onExport: () => void;
   onParameterClick: (param: MidiParameter) => void;
+  onGenerateOverview: () => Promise<boolean>;
   canSelect: boolean;
 }
 
@@ -342,8 +348,21 @@ function DeviceView({
   onDelete,
   onExport,
   onParameterClick,
+  onGenerateOverview,
   canSelect,
 }: DeviceViewProps) {
+  const [isGeneratingOverview, setIsGeneratingOverview] = useState(false);
+  const aiAvailable = isAIAvailable();
+
+  const handleGenerateOverview = async () => {
+    setIsGeneratingOverview(true);
+    try {
+      await onGenerateOverview();
+    } finally {
+      setIsGeneratingOverview(false);
+    }
+  };
+
   // Group parameters by category
   const groupedParams = useMemo(() => {
     const groups: Record<string, MidiParameter[]> = {};
@@ -384,6 +403,21 @@ function DeviceView({
             </div>
           </div>
           <div className="flex items-center gap-2">
+            {aiAvailable && !device.description && (
+              <button
+                className="flex items-center gap-1.5 px-2 py-1.5 bg-purple-600 hover:bg-purple-500 rounded text-xs text-white disabled:opacity-50"
+                onClick={handleGenerateOverview}
+                disabled={isGeneratingOverview}
+                title="Generate AI overview"
+              >
+                {isGeneratingOverview ? (
+                  <Loader2 className="w-3 h-3 animate-spin" />
+                ) : (
+                  <Wand2 className="w-3 h-3" />
+                )}
+                {isGeneratingOverview ? 'Generating...' : 'AI Overview'}
+              </button>
+            )}
             <button
               className="p-2 text-gray-400 hover:text-gray-200 hover:bg-gray-700 rounded"
               onClick={onExport}
@@ -548,7 +582,7 @@ function ImportView({ onBack, onImport }: ImportViewProps) {
 
 interface AIExtractViewProps {
   onBack: () => void;
-  onImport: (template: import('../../domain/device-library-types').DeviceTemplate) => Promise<void>;
+  onImport: (template: import('../../domain/device-library-types').DeviceTemplate) => Promise<{ deviceId: number; aiOverviewGenerated: boolean }>;
 }
 
 function AIExtractView({ onBack, onImport }: AIExtractViewProps) {

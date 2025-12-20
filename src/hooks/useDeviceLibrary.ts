@@ -38,6 +38,7 @@ import type {
   DeviceTemplate,
   LibraryExport,
 } from '../domain/device-library-types';
+import { generateDeviceOverview, isAIAvailable } from '../services/geminiService';
 
 // ============================================================================
 // Hook Return Type
@@ -82,6 +83,10 @@ export interface UseDeviceLibraryReturn {
   downloadDeviceAsJson: (deviceId: number, filename?: string) => Promise<void>;
   downloadLibraryAsJson: (filename?: string) => Promise<void>;
   importFromFile: (file: File) => Promise<{ success: boolean; error?: string }>;
+
+  // AI Features
+  importDeviceWithAI: (template: DeviceTemplate) => Promise<{ deviceId: number; aiOverviewGenerated: boolean }>;
+  generateOverviewForDevice: (deviceId: number) => Promise<boolean>;
 }
 
 // ============================================================================
@@ -187,6 +192,54 @@ export function useDeviceLibrary(): UseDeviceLibraryReturn {
     }
   }, []);
 
+  // Import device with AI-generated overview
+  const importDeviceWithAI = useCallback(async (
+    template: DeviceTemplate
+  ): Promise<{ deviceId: number; aiOverviewGenerated: boolean }> => {
+    // First, import the device normally
+    const deviceId = await importDeviceTemplate(template);
+
+    // If AI is available and no description exists, generate one
+    let aiOverviewGenerated = false;
+    if (isAIAvailable() && !template.device.description) {
+      const overview = await generateDeviceOverview(
+        template.device.name,
+        template.device.manufacturer,
+        template.device.deviceType
+      );
+
+      if (overview) {
+        await updateDevice(deviceId, { description: overview });
+        aiOverviewGenerated = true;
+      }
+    }
+
+    return { deviceId, aiOverviewGenerated };
+  }, []);
+
+  // Generate AI overview for an existing device
+  const generateOverviewForDevice = useCallback(async (
+    deviceId: number
+  ): Promise<boolean> => {
+    if (!isAIAvailable()) return false;
+
+    const device = await getDevice(deviceId);
+    if (!device) return false;
+
+    const overview = await generateDeviceOverview(
+      device.name,
+      device.manufacturer,
+      device.deviceType
+    );
+
+    if (overview) {
+      await updateDevice(deviceId, { description: overview });
+      return true;
+    }
+
+    return false;
+  }, []);
+
   return {
     // State
     devices,
@@ -226,6 +279,10 @@ export function useDeviceLibrary(): UseDeviceLibraryReturn {
     downloadDeviceAsJson,
     downloadLibraryAsJson,
     importFromFile,
+
+    // AI Features
+    importDeviceWithAI,
+    generateOverviewForDevice,
   };
 }
 

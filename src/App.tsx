@@ -5,12 +5,13 @@
  */
 
 import { useRef, useState } from 'react';
-import { Zap, Upload, Download, FileText, RotateCcw, Library } from 'lucide-react';
+import { Zap, Upload, Download, FileText, RotateCcw, Library, Settings } from 'lucide-react';
 import { LayoutPicker } from './components/sway/LayoutPicker';
 import { RegionGrid } from './components/sway/RegionGrid';
 import { RegionSettings } from './components/sway/RegionSettings';
 import { BankPresetSelector } from './components/sway/BankPresetSelector';
 import { DeviceLibraryModal } from './components/devices/DeviceLibraryModal';
+import { ConfigModal } from './components/settings/ConfigModal';
 import { useSwayStore } from './stores/swayStore';
 import { importSwayProject, exportSwayProject } from './utils/swayproj';
 import type { MidiParameter } from './domain/device-library-types';
@@ -18,6 +19,7 @@ import type { MidiParameter } from './domain/device-library-types';
 function App() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isLibraryOpen, setIsLibraryOpen] = useState(false);
+  const [isConfigOpen, setIsConfigOpen] = useState(false);
 
   const project = useSwayStore((state) => state.project);
   const setProject = useSwayStore((state) => state.setProject);
@@ -135,6 +137,15 @@ function App() {
               Devices
             </button>
 
+            <button
+              className="flex items-center gap-2 px-3 py-1.5 bg-gray-700 hover:bg-gray-600 rounded text-sm text-gray-200 transition-colors"
+              onClick={() => setIsConfigOpen(true)}
+              title="Configuration"
+            >
+              <Settings className="w-4 h-4" />
+              Config
+            </button>
+
             <input
               ref={fileInputRef}
               type="file"
@@ -184,6 +195,12 @@ function App() {
         isOpen={isLibraryOpen}
         onClose={() => setIsLibraryOpen(false)}
         onSelectParameter={handleParameterSelect}
+      />
+
+      {/* Config Modal */}
+      <ConfigModal
+        isOpen={isConfigOpen}
+        onClose={() => setIsConfigOpen(false)}
       />
     </div>
   );
